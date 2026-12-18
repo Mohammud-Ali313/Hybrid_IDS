@@ -29,10 +29,12 @@ def hybrid_detection(src_ip, dst_port, packet_flags, features):
         value = features.get(column, fill_values.get(column, 0))
         input_data.append(value)
 
-    input_data = np.array([input_data])
+input_data = pd.DataFrame(
+    [input_data],
+    columns=feature_columns
+)
 
-    # Step 3: ML prediction
-    prediction = model.predict(input_data)
+prediction = model.predict(input_data)
 
     if prediction[0] == -1:
         ml_result = "Attack"
